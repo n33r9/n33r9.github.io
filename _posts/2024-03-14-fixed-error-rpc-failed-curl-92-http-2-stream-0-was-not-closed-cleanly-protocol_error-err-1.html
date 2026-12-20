@@ -1,0 +1,25 @@
+---
+title: "Fixed error: RPC failed; curl 92 HTTP/2 stream 0 was not closed cleanly: PROTOCOL_ERROR (err 1)"
+date: 2024-03-14 12:00:00 +0700
+category: "Tips&Tricks"
+read: "1 min read"
+cover: /assets/img/327468_d4094c0eb6ee4592a6d8c7476eff899f_mv2.jpg
+summary: "If you git clone and face this error, you can try these solutions below: https://stackoverflow.com/questions/59282476/error-rpc-failed-cu..."
+---
+{% raw %}
+<figure><img alt="" loading="lazy" src="/assets/img/327468_d4094c0eb6ee4592a6d8c7476eff899f_mv2.jpg"/></figure>
+<p>If you git clone and face this error, you can try these solutions below:</p>
+<p><a href="https://stackoverflow.com/questions/59282476/error-rpc-failed-curl-92-http-2-stream-0-was-not-closed-cleanly-protocol-erro" rel="noopener" target="_blank">https://stackoverflow.com/questions/59282476/error-rpc-failed-curl-92-http-2-stream-0-was-not-closed-cleanly-protocol-erro</a></p>
+<p>Or: </p>
+<ul><li><p>Add --depth 1 to your command: git clone --depth 1 <a href="https://github.com/kptis/OEP-detection.git" rel="noopener" target="_blank">https://github.com/kptis/OEP-detection.git</a> </p></li><li><p>Then: git fetch --unshallow</p></li></ul>
+<p>	You can search for the meaning of these options for more details.</p>
+<p>Or: </p>
+<ul><li><p>Try to setup SSH key for your github account: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent" rel="noopener" target="_blank">https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent</a></p></li></ul>
+<br/>
+<p>I have try all above solutions but they aren't successful at all.</p>
+<p>If you are working with a big repo, with large file (&gt; 100MB), try to install git lfs, follow these steps: </p>
+<ul><li><p>Download the package <a href="https://git-lfs.com/" rel="noopener" target="_blank"><u>here</u></a></p></li><li><p>Extract, and run the install script</p></li></ul>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_76bc58aaffdc4bd9ae514ca26f1de09c_mv2.png"/></figure>
+<br/>
+<p>Then try to git clone again. Hope it works with you! Happi hackin' </p>
+{% endraw %}

@@ -1,0 +1,19 @@
+---
+title: "git - How to Fix \"Permission to x.git denied to user\" Error when using multiple git account in Windows"
+date: 2025-05-17 12:00:00 +0700
+category: "Tips&Tricks"
+read: "1 min read"
+cover: /assets/img/327468_c489e140a5624b18bf97482216199078_mv2.jpg
+summary: "remote: Permission to <user>/<error_repo>.git denied to <another_user>. fatal: unable to access ' https://github.com/<user>/<error_repo>...."
+---
+{% raw %}
+<pre><code>remote: Permission to &lt;user&gt;/&lt;error_repo&gt;.git denied to &lt;another_user&gt;.</code></pre>
+<pre><code>fatal: unable to access 'https://github.com/&lt;user&gt;/&lt;error_repo&gt;.git/': The requested URL returned error: 403</code></pre>
+<p>First, try this: </p>
+<pre><code>git config --global user.name "&lt;your_git_user_name&gt;"
+git config --global user.email "&lt;your_linked_email&gt;"</code></pre>
+<p>or: </p>
+<pre><code>git config --global -e</code></pre>
+<p>List of git configuration files: </p>
+<ul><li><p>Global: </p><ul><li><p><em>C:\Program Files\Git\etc\gitconfig</em> or</p></li><li><p><em>C:\Program Files\Git\mingw64\etc\gitconfig</em></p></li></ul></li><li><p>Repo: </p><ul><li><p><em>%repo_path%\.git\config</em></p></li></ul></li><li><p>System: to check it, install and use <a href="https://github.com/git-ecosystem/git-credential-manager/releases" rel="noopener" target="_blank"><u>git credential manager</u></a> or use <a href="https://support.microsoft.com/en-us/windows/credential-manager-in-windows-1b5c916a-6a16-889f-8581-fc16e8165ac0" rel="noopener" target="_blank"><u>Credential Manager</u></a> in Windows</p><figure><img alt="" loading="lazy" src="/assets/img/327468_d8e493ce09464f60a87b1e60f95a7ba6_mv2.jpg"/></figure><p>Edit the local git credentials and try to push again.</p></li></ul>
+{% endraw %}

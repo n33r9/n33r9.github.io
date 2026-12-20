@@ -1,0 +1,35 @@
+title: InfoSec Intern
+tagline: SHARING for LEARNING.
+brand: "1nf0S3c, u & m3"
+url: https://n33r9.github.io
+
+# Bài viết sẽ có địa chỉ /posts/<tên-file>.html (giữ đúng link cũ)
+permalink: /posts/:title.html
+timezone: Asia/Ho_Chi_Minh
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+highlighter: rouge
+
+social:
+  - name: GitHub
+    url: https://github.com/n33r9
+  - name: Twitter
+    url: https://twitter.com/_n33r9
+  - name: Facebook
+    url: https://web.facebook.com/n33r99
+  - name: Discord
+    url: http://discordapp.com/users/741454968288182324
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - VIET-BAI.md

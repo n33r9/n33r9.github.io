@@ -1,62 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home | InfoSec Intern</title>
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header class="site">
-  <div class="tagline">SHARING for LEARNING.</div>
-  <a class="brand" href="index.html">1nf0S3c, u &amp; m3</a>
-  <nav><a href="index.html" class=on>Home</a><a href="about.html">About</a><a href="blog/index.html">n33r9's Blog</a><a href="index.html#contact">Contact</a></nav>
-</header>
-<main>
-<section class="hero" style="background-image:url('assets/img/11062b_0d44439f6d2d4cd89dbbe58203e67fad_mv2.jpg')">
+---
+layout: default
+title: Home
+nav: home
+---
+{%- assign featured = site.posts | where: "featured", true | first -%}
+{%- unless featured -%}{%- assign featured = site.posts | first -%}{%- endunless -%}
+<section class="hero" style="background-image:url('/assets/img/11062b_0d44439f6d2d4cd89dbbe58203e67fad_mv2.jpg')">
   <div class="featured">
     <h2 class="label">FEATURED POST</h2>
-    <article class="card" data-cat="">
-  <a href="posts/hello-world.html"><img src="assets/img/327468_63db11cdd84444ae82506b00deb3174d_mv2.jpeg" alt="" loading="lazy"></a>
-  <div class="meta">Sep 5, 2023 · 0 min read</div>
-  <h3><a href="posts/hello-world.html">Hello world!</a></h3>
-  <p></p>
-</article>
+    {% include card.html post=featured %}
   </div>
 </section>
 <section>
   <h2 class="section">TRAIN OF KNOWLEDGE</h2>
-  <div class="grid"><article class="card" data-cat="research">
-  <a href="posts/research-topics-survey.html"><img src="assets/img/327468_cbe3865a50e14b378c3cce6ff6268e97_mv2.jpg" alt="" loading="lazy"></a>
-  <div class="meta">Nov 5, 2025 · 3 min read · research</div>
-  <h3><a href="posts/research-topics-survey.html">Research Topics Survey</a></h3>
-  <p>FIRMWARE 2023 Forming Faster Firmware Fuzzers https://www.usenix.org/conference/usenixsecurity23/presentation/seidel FirmSolo: Enabling dynamic analysis of binary Linux-based IoT kernel modules https://www.usenix.org/con…</p>
-</article><article class="card" data-cat="Tips&amp;Tricks">
-  <a href="posts/fixed-double-clicking-folders-in-onedrive-on-windows-11-doesn-t-work.html"><img src="assets/img/327468_a6ecb52802874dbda6b4999fde8450f3_mv2.png" alt="" loading="lazy"></a>
-  <div class="meta">May 17, 2025 · 2 min read · Tips&amp;Tricks</div>
-  <h3><a href="posts/fixed-double-clicking-folders-in-onedrive-on-windows-11-doesn-t-work.html">Fixed: Double-clicking folders in OneDrive on Windows 11 doesn&#x27;t work</a></h3>
-  <p>I have faced this problem and tried to search for a solution. Finally, I found this post. I tried the first one, but unfortunately, it didn&#x27;t work. The second one - creating a new local administrator account helped me to…</p>
-</article><article class="card" data-cat="Tips&amp;Tricks">
-  <a href="posts/git-how-to-fix-permission-to-x-git-denied-to-user-error-when-using-multiple-git-account-in-windo.html"><img src="assets/img/327468_c489e140a5624b18bf97482216199078_mv2.jpg" alt="" loading="lazy"></a>
-  <div class="meta">May 17, 2025 · 1 min read · Tips&amp;Tricks</div>
-  <h3><a href="posts/git-how-to-fix-permission-to-x-git-denied-to-user-error-when-using-multiple-git-account-in-windo.html">git - How to Fix &quot;Permission to x.git denied to user&quot; Error when using multiple git account in Windows</a></h3>
-  <p>remote: Permission to &lt;user&gt;/&lt;error_repo&gt;.git denied to &lt;another_user&gt;. fatal: unable to access &#x27; https://github.com/&lt;user&gt;/&lt;error_repo&gt;....</p>
-</article><article class="card" data-cat="network">
-  <a href="posts/idea-to-deploy-a-radius-server-captive-portal.html"><img src="assets/img/327468_48b379bf23714cebb7a77850ba39d5ba_mv2.png" alt="" loading="lazy"></a>
-  <div class="meta">Mar 14, 2024 · 1 min read · network</div>
-  <h3><a href="posts/idea-to-deploy-a-radius-server-captive-portal.html">Idea to deploy a RADIUS server + captive portal</a></h3>
-  <p>Source: https://sourceforge.net/p/radiusdesk/wiki/install_virtualbox/#using-a-static-ip-address-on-the-adapter-1-interface &lt;Coming soon...&gt;</p>
-</article></div>
-  <p class="more"><a href="blog/index.html">More Posts &rarr;</a></p>
+  <div class="grid">
+  {%- assign shown = 0 -%}
+  {%- for p in site.posts -%}
+    {%- if p.url != featured.url and shown < 4 -%}
+      {% include card.html post=p %}
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  </div>
+  <p class="more"><a href="/blog/">More Posts &rarr;</a></p>
 </section>
 <section class="split">
-  <img src="assets/img/327468_19b08e50be38426ea6e9f9071dd8f6bd_mv2.jpg" alt="">
+  <img src="/assets/img/327468_19b08e50be38426ea6e9f9071dd8f6bd_mv2.jpg" alt="">
   <div>
     <h2 class="section">ABOUT ME</h2>
     <p>I'm just a lover of security,<br>Hunger for learning,<br>Eager for sharing.</p>
     <p>I'm happy to have you here!</p>
     <p><em>- green T-rex -</em></p>
-    <p><a href="about.html">Read More &gt;</a></p>
+    <p><a href="/about.html">Read More &gt;</a></p>
   </div>
 </section>
 <section class="split">
@@ -64,12 +39,5 @@
     <h2 class="section">MY PICK<br>OF THE<br>FIRST STEP</h2>
     <p>Put it here as a nice memo ever!</p>
   </div>
-  <img src="assets/img/327468_6a5c5515ec0f49ceb7d1cbe714ae1158_mv2.jpg" alt="">
+  <img src="/assets/img/327468_6a5c5515ec0f49ceb7d1cbe714ae1158_mv2.jpg" alt="">
 </section>
-</main>
-<footer id="contact">
-  <div class="follow">FOLLOW ME: <a href="https://github.com/n33r9" target="_blank" rel="noopener">GitHub</a> · <a href="https://twitter.com/_n33r9" target="_blank" rel="noopener">Twitter</a> · <a href="https://web.facebook.com/n33r99" target="_blank" rel="noopener">Facebook</a> · <a href="http://discordapp.com/users/741454968288182324" target="_blank" rel="noopener">Discord</a></div>
-  <div>&copy; InfoSec Intern · n33r9</div>
-</footer>
-</body>
-</html>

@@ -1,0 +1,50 @@
+---
+title: "[KCSC MiniCTF 2023 Writeup][pwn] Out Of Bound"
+date: 2023-09-16 12:00:00 +0700
+category: "pwn"
+read: "2 min read"
+cover: /assets/img/327468_d021bd1153ad48acba6afa3952d27f82_mv2.png
+summary: "This is one of the challenges for beginner pwn players form KCSC. Netcat to the given host and port: Inpect the given binary: This is our..."
+---
+{% raw %}
+<br/>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_d021bd1153ad48acba6afa3952d27f82_mv2.png"/></figure>
+<p>This is one of the challenges for beginner pwn players form KCSC.</p>
+<p>Netcat to the given host and port:</p>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_c55dc11154b04170b1f98bac9c59cbf7_mv2.png"/></figure>
+<p>Inpect the given binary:</p>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_b1aeca5a980947ed927cdd11bfe9a5c8_mv2.png"/></figure>
+<br/>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_2c136e04c4f145d2b18c4606a4e1af5b_mv2.png"/></figure>
+<br/>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_6ceac458f83047adb42b4a57f9a0ba30_mv2.png"/></figure>
+<p>This is our target: function getshell()</p>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_6ceac458f83047adb42b4a57f9a0ba30_mv2.png"/></figure>
+<br/>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_feab885029934228a2a85e9d97be62d0_mv2.png"/></figure>
+<p>The flow of the program is as follows: </p>
+<p>The program allows users to enter the size of the buffer that they want to read off the stack, and then print the value to the standard output. Again, it allows users to specify the size of the buffer that they want to write using read() function (buffer overflow here). </p>
+<p>After taking the first look at the binary and inspecting the flow of the program, I finally came up with an exploiting idea: abusing the value leaked off the stack to get canary. Using canary value to build the payload, overwrite saved RIP value (return address of function read()).</p>
+<p>Buffer is 0x30 bytes far from RBP.</p>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_b4566a8c0827437e9d4b0a261c14fbfd_mv2.png"/></figure>
+<p>In the x64 program, the canary value (if have) will be pushed right after the saved rbp value (and similarly with x86)</p>
+<br/>
+<figure><a href="https://bananamafia.dev/post/binary-canary-bruteforce/"><img alt="" loading="lazy" src="/assets/img/327468_03bd9cc498d54194939799061511ac46_mv2.png"/></a></figure>
+<blockquote>Reference: Click the picture to get more information about canary, especially bruteforcing its value. </blockquote>
+<p>Initial value of buffer:</p>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_e7b2bab9e0c94fcda047a981c1ff53a7_mv2.png"/></figure>
+<p>The address of rbp is 0x7fffffffdb90, right after is 0x00007ffff7dff18a (the address of an instruction in libc_start_main(), also the return value of read() function). Of course, the value </p>
+<pre><code>00 15 73 2a 3a 03 84 e5      </code></pre>
+<p>in 0x7fffffffdb88 is exactly the canary that we want to leak off. After entering the buffer, the program will check if the canary is overwritten or not, if yes, it will cause ***stack smashing*** error. </p>
+<p>After entering junk byte 'aaaa':</p>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_ffd2efe22d834ce995e344fc6913866c_mv2.png"/></figure>
+<br/>
+<p>My craft payload and exploitation:</p>
+<pre><code>payload2 = b'a' * 0x28 + canary + b'a' * 0x8 + p64(ret_addr) + p64(bin.symbols['getshell'])</code></pre>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_819b14d24a54452f973573b8b944221a_mv2.png"/></figure>
+<p>And the result is:</p>
+<figure><img alt="" loading="lazy" src="/assets/img/327468_3952f2c860ef48dfa0aa8044c0f6ce5e_mv2.png"/></figure>
+<p>Case closed! Have a nice day, guys!</p>
+<br/>
+<br/>
+{% endraw %}
