@@ -214,21 +214,41 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .page__footer a { color: var(--global-text-color); }
 .page__footer a:hover { color: var(--accent); }
 
-/* Blog page: blue craft daisy background */
+/* Blog page: green craft daisy background, tone-on-tone greens */
 body:has(.blog-grid) {
-  background-color: #f3f8fd;
+  --accent: #5b8a3c;
+  --accent-soft: #e6f0d8;
+  --muted: #6f7d66;
+  --global-link-color: #5b8a3c;
+  --global-link-color-hover: #44702a;
+  --global-link-color-visited: #4f7a33;
+  --global-bg-color: #f5f8ef;
+  --global-border-color: #dde8cf;
+  --card-shadow: 0 1px 2px rgba(60, 90, 40, .06), 0 8px 24px -12px rgba(60, 90, 40, .22);
+  background-color: #f5f8ef;
   background-image:
-    linear-gradient(rgba(243, 248, 253, .45), rgba(243, 248, 253, .45)),
+    linear-gradient(rgba(245, 248, 239, .62), rgba(245, 248, 239, .62)),
     url("/images/daisy-pattern.svg");
-  background-size: auto, 320px 320px;
+  background-size: auto, 210px 210px;
   background-attachment: fixed, fixed;
 }
+body:has(.blog-grid) .masthead { background: rgba(245, 248, 239, .82); }
+body:has(.blog-grid) .author__avatar img { border-color: #a9c98a; }
 html[data-theme="dark"] body:has(.blog-grid) {
-  background-color: #141a22;
+  --accent: #a6d282;
+  --accent-soft: #2a3523;
+  --muted: #a3ad9b;
+  --global-link-color: #a6d282;
+  --global-link-color-hover: #c2e3a6;
+  --global-link-color-visited: #95c470;
+  --global-bg-color: #151a12;
+  --global-border-color: #2d3828;
+  background-color: #151a12;
   background-image:
-    linear-gradient(rgba(20, 26, 34, .86), rgba(20, 26, 34, .86)),
+    linear-gradient(rgba(21, 26, 18, .9), rgba(21, 26, 18, .9)),
     url("/images/daisy-pattern.svg");
 }
+html[data-theme="dark"] body:has(.blog-grid) .masthead { background: rgba(21, 26, 18, .85); }
 body:has(.blog-grid) .sidebar,
 body:has(.blog-grid) .blog-intro,
 body:has(.blog-grid) .page__title {
@@ -240,4 +260,4 @@ body:has(.blog-grid) .blog-intro,
 body:has(.blog-grid) .page__title { display: inline-block; padding: .15em .5em; }
 html[data-theme="dark"] body:has(.blog-grid) .sidebar,
 html[data-theme="dark"] body:has(.blog-grid) .blog-intro,
-html[data-theme="dark"] body:has(.blog-grid) .page__title { background: rgba(24, 22, 27, .8); }
+html[data-theme="dark"] body:has(.blog-grid) .page__title { background: rgba(28, 34, 24, .82); }

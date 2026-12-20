@@ -6,7 +6,7 @@
     <path id="stitch" d="M0,-6 L0,-22"/>
 
     <g id="petalsLight">
-      <g fill="#b9d6f2" stroke="#6f9fd1" stroke-width="1.4" stroke-linejoin="round">
+      <g fill="#e3f0c8" stroke="#9cc46e" stroke-width="1.4" stroke-linejoin="round">
         <use xlink:href="#petalA"/>
         <use xlink:href="#petalB" transform="rotate(33)"/>
         <use xlink:href="#petalA" transform="rotate(71)"/>
@@ -33,7 +33,7 @@
     </g>
 
     <g id="petalsDeep">
-      <g fill="#8fbbe8" stroke="#4f82bd" stroke-width="1.4" stroke-linejoin="round">
+      <g fill="#c9e3a0" stroke="#7eac52" stroke-width="1.4" stroke-linejoin="round">
         <use xlink:href="#petalB"/>
         <use xlink:href="#petalA" transform="rotate(38)"/>
         <use xlink:href="#petalB" transform="rotate(74)"/>
@@ -45,7 +45,7 @@
         <use xlink:href="#petalB" transform="rotate(290)"/>
         <use xlink:href="#petalA" transform="rotate(326)"/>
       </g>
-      <g stroke="#eef6ff" stroke-width="1.1" stroke-dasharray="2.2 2.4" stroke-linecap="round" opacity=".9">
+      <g stroke="#f7fbef" stroke-width="1.1" stroke-dasharray="2.2 2.4" stroke-linecap="round" opacity=".9">
         <use xlink:href="#stitch"/>
         <use xlink:href="#stitch" transform="rotate(38)"/>
         <use xlink:href="#stitch" transform="rotate(74)"/>
@@ -60,11 +60,11 @@
     </g>
 
     <g id="center">
-      <circle r="7.5" fill="#f7d36b" stroke="#d8a93c" stroke-width="1.3"/>
+      <circle r="7.5" fill="#f2e08a" stroke="#c9b34a" stroke-width="1.3"/>
       <circle r="4.6" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="1.6 1.8" opacity=".8"/>
-      <circle cx="-2" cy="-1.5" r=".9" fill="#c99332"/>
-      <circle cx="1.8" cy="1.2" r=".9" fill="#c99332"/>
-      <circle cx="1.2" cy="-2.4" r=".7" fill="#c99332"/>
+      <circle cx="-2" cy="-1.5" r=".9" fill="#a8963a"/>
+      <circle cx="1.8" cy="1.2" r=".9" fill="#a8963a"/>
+      <circle cx="1.2" cy="-2.4" r=".7" fill="#a8963a"/>
     </g>
 
     <g id="daisyLight">
@@ -76,12 +76,12 @@
       <use xlink:href="#center"/>
     </g>
 
-    <path id="leaf" d="M0,0 C6,-6 16,-7 24,-2 C16,4 6,4 0,0 Z" fill="#a9d3a6" stroke="#6ea56c" stroke-width="1.2"/>
+    <path id="leaf" d="M0,0 C6,-6 16,-7 24,-2 C16,4 6,4 0,0 Z" fill="#b7d99a" stroke="#7aa95a" stroke-width="1.2"/>
     <path id="leafVein" d="M2,0 L20,-2" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 2.2" stroke-linecap="round" fill="none"/>
   </defs>
 
   <!-- shadows for a cut-paper feel -->
-  <g fill="#3d6a9c" opacity=".12">
+  <g fill="#5c7f3d" opacity=".12">
     <circle cx="72" cy="78" r="30"/>
     <circle cx="214" cy="214" r="34"/>
   </g>
@@ -99,17 +99,17 @@
   <use xlink:href="#daisyLight" transform="translate(150,140) rotate(40) scale(.42)"/>
 
   <!-- little confetti dots and hearts -->
-  <g fill="#8fbbe8">
+  <g fill="#c9e3a0">
     <circle cx="140" cy="40" r="2.6"/>
     <circle cx="285" cy="150" r="2.2"/>
     <circle cx="30" cy="160" r="2"/>
     <circle cx="160" cy="292" r="2.4"/>
   </g>
-  <g fill="#f7d36b">
+  <g fill="#f2e08a">
     <circle cx="118" cy="190" r="2"/>
     <circle cx="292" cy="290" r="1.8"/>
     <circle cx="18" cy="30" r="1.8"/>
   </g>
-  <path d="M128,252 c-2.6,-3.4 -7.4,-0.6 -4.6,3 l4.6,4.4 l4.6,-4.4 c2.8,-3.6 -2,-6.4 -4.6,-3 z" fill="#b9d6f2" stroke="#6f9fd1" stroke-width="1"/>
-  <path d="M286,22 c-2,-2.6 -5.8,-0.4 -3.6,2.4 l3.6,3.4 l3.6,-3.4 c2.2,-2.8 -1.6,-5 -3.6,-2.4 z" fill="#f7d36b" stroke="#d8a93c" stroke-width=".9"/>
+  <path d="M128,252 c-2.6,-3.4 -7.4,-0.6 -4.6,3 l4.6,4.4 l4.6,-4.4 c2.8,-3.6 -2,-6.4 -4.6,-3 z" fill="#e3f0c8" stroke="#9cc46e" stroke-width="1"/>
+  <path d="M286,22 c-2,-2.6 -5.8,-0.4 -3.6,2.4 l3.6,3.4 l3.6,-3.4 c2.2,-2.8 -1.6,-5 -3.6,-2.4 z" fill="#f2e08a" stroke="#c9b34a" stroke-width=".9"/>
 </svg>
