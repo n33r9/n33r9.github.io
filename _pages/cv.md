@@ -77,7 +77,7 @@ Leadership and Service
 ======
 
 * **Lead Organiser, MTA CTF 2026**: designed 20+ challenges and the infrastructure for a jeopardy CTF with 40 students from universities in northern Vietnam *(Aug 2026)*
-* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU: led teams to 1st place (Group B, 2026) at the Vietnam Student Cybersecurity Competition national final and 3rd place at M\*CTF-International 2025 *(Apr 2020 – Present)*
+* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU: led the team to 3rd place at M\*CTF-International 2025 *(Apr 2020 – Present)*
 
 Skills
 ======
