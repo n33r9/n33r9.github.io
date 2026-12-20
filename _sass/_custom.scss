@@ -213,3 +213,31 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .page__footer { border-top: 1px solid var(--global-border-color); }
 .page__footer a { color: var(--global-text-color); }
 .page__footer a:hover { color: var(--accent); }
+
+/* Blog page: blue craft daisy background */
+body:has(.blog-grid) {
+  background-color: #f3f8fd;
+  background-image:
+    linear-gradient(rgba(243, 248, 253, .45), rgba(243, 248, 253, .45)),
+    url("/images/daisy-pattern.svg");
+  background-size: auto, 320px 320px;
+  background-attachment: fixed, fixed;
+}
+html[data-theme="dark"] body:has(.blog-grid) {
+  background-color: #141a22;
+  background-image:
+    linear-gradient(rgba(20, 26, 34, .86), rgba(20, 26, 34, .86)),
+    url("/images/daisy-pattern.svg");
+}
+body:has(.blog-grid) .sidebar,
+body:has(.blog-grid) .blog-intro,
+body:has(.blog-grid) .page__title {
+  background: rgba(255, 255, 255, .72);
+  border-radius: 12px;
+}
+body:has(.blog-grid) .sidebar { padding: .8em; }
+body:has(.blog-grid) .blog-intro,
+body:has(.blog-grid) .page__title { display: inline-block; padding: .15em .5em; }
+html[data-theme="dark"] body:has(.blog-grid) .sidebar,
+html[data-theme="dark"] body:has(.blog-grid) .blog-intro,
+html[data-theme="dark"] body:has(.blog-grid) .page__title { background: rgba(24, 22, 27, .8); }
