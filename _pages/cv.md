@@ -47,28 +47,28 @@ Publications
 Research Experience
 ======
 
-**Lemma Conjecturing for Protocol Verification** — Ogata Lab, JAIST — *Oct 2026 – Present*
+**Lemma Conjecturing for Protocol Verification** — Ogata Lab, JAIST — *Oct 2026 – Present*<br>
 *Master's thesis & Lab Assistant (paid); supervisors: Prof. Kazuhiro Ogata, Senior Lecturer Canh Minh Do*
 * Identified the gap left by previous research: contradictions that arise only from several proof assumptions together.
 * Proposed a procedure that applies narrowing and variant-based unification to all assumptions of a failed proof case and generalises the contradictions into conjunctive lemmas, with the assistance of LLMs — a first use of narrowing for lemma discovery.
 * Designed the Maude implementation and the evaluation on TAS, Qlock and Anderson mutual-exclusion protocols, measured by false cases resolved and human lemmas recovered.
 
-**LLMs for Zero-Shot Malware Detection** [1] — LQDTU — *2026*
+**LLMs for Zero-Shot Malware Detection** [1] — LQDTU — *2026*<br>
 *Lead author; supervisor: Dr. Truong Son Pham*
 * Built an open-source pipeline turning static-analysis and IDA Pro artefacts of PE files into LLM prompts; benchmarked GPT-5.5, Claude Opus 4.7 and Gemini 3.5 Flash zero-shot on 257 files: Claude and Gemini reached 99.2–100% F1.
 * Feature-removal study with bootstrap CIs and McNemar tests: only GPT-5.5 lost recall; a Random Forest needed 500–900 labelled files per class to match the best LLMs.
 
-**Multimodal Quishing Detection** [2] — LQDTU — *2025 – 2026*
+**Multimodal Quishing Detection** [2] — LQDTU — *2025 – 2026*<br>
 *Sole author*
 * Extended a Machine Learning course project into a peer-reviewed publication.
 * Designed a fusion deep-learning model that detects malicious QR codes from image features, URL structure, semantics and runtime behaviour; on 1M QR images (CIC-Trap4Phish 2025) it reached 86.7% F1 and 0.93 ROC-AUC.
 
-**Malware Dataset for Machine Learning (LeqLiv-25)** [3] — LQDTU — *2025*
+**Malware Dataset for Machine Learning (LeqLiv-25)** [3] — LQDTU — *2025*<br>
 *Co-author*
 * LeqLiv-25 is a labelled dataset of 27,533 malware and 16,756 benign PE files with grey-scale images, 2-/3-gram features and behaviour reports; joint work with Liverpool John Moores University, UK.
 * My contribution: wrote scripts for exploratory data analysis (CFG extraction, malware behaviour, family and file-type statistics) and ran the image- vs. n-gram-based detection experiments.
 
-**Unpacking Packed PE Files Based on Dynamic Symbolic Execution** — JAIST / LQDTU — *2023 – 2024*
+**Unpacking Packed PE Files Based on Dynamic Symbolic Execution** — JAIST / LQDTU — *2023 – 2024*<br>
 *Research intern with Prof. Mizuhito Ogawa, Ogawa Lab, JAIST (2023); graduation thesis with Dr. Anh Viet Phan*
 * Built an end-to-end unpacker by integrating two published techniques: OEP detection via BE-PUM control-flow graphs and graph similarity (prior work at Ogawa Lab), and API-Xray import-table reconstruction (USENIX Security '21), which I re-implemented from the paper.
 * Implemented memory dumping at the OEP, resolution of obfuscated API calls, and IAT rebuilding, producing a runnable unpacked executable from a CLI tool.
@@ -85,23 +85,23 @@ Achievements
 ======
 
 * **International Cybersecurity Challenge (ICC)** — selected for Team ASEAN — *Nov 2025*
-* **3rd of 218, Capture-the-Flag for Female Youth (ASEAN)** — *Jul 2025*
+* **3rd of 218, Capture-the-Flag for Female Youth (ASEAN)** — *Jul 2025*<br>
   Individual regional CTF organised by AJCCBC, Thailand's National Cyber Security Agency, Switzerland and FIRST.
-* **JAIST Collaborative Education Program Scholarship** — *Oct 2026*
+* **JAIST Collaborative Education Program Scholarship** — *Oct 2026*<br>
   1 of 10 Vietnamese students selected after interview; covers the entrance fee (JPY 282,000) and one year of tuition (JPY 535,800).
-* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)** — *Oct 2023*
+* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)** — *Oct 2023*<br>
   Vietnam national final, team MSEC_ADC; 4th in the jeopardy qualifying round.
-* **1st place, JunctionX Hanoi hackathon – VNPT challenge** — *Dec 2021*
+* **1st place, JunctionX Hanoi hackathon – VNPT challenge** — *Dec 2021*<br>
   Built a machine-learning web application firewall.
 
 Leadership and Service
 ======
 
-* **Executive Committee Member, Vietnamese At JAIST** — *Oct 2026 – Present*
+* **Executive Committee Member, Vietnamese At JAIST** — *Oct 2026 – Present*<br>
   Organise cultural and sports events for the Vietnamese community at JAIST.
-* **Lead Organiser, MTA CTF 2026** (Students with Information Security) — *Aug 2026*
+* **Lead Organiser, MTA CTF 2026** (Students with Information Security) — *Aug 2026*<br>
   Designed the challenge set and ran the competition infrastructure for a 5-hour jeopardy CTF with 20+ challenges and 40 students from leading universities in northern Vietnam.
-* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU — *Apr 2020 – Present*
+* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU — *Apr 2020 – Present*<br>
   Led club teams to 1st place in Group B (2026) and 4th place in Group A attack-defence (2025) at the Vietnam Student Cybersecurity Competition (CSCV) national final, and 3rd place at M\*CTF-International 2025.
 * **Executive Board Member, MTA English Club & MTA Volunteer Club** — *2020 – 2024*
 

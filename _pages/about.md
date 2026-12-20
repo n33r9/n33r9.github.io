@@ -30,11 +30,11 @@ News
 Education
 ======
 
-- **M.S. in Information Science**, JAIST, Japan — Oct 2026 – Sep 2027 (expected)
+- **M.S. in Information Science**, JAIST, Japan — Oct 2026 – Sep 2027 (expected)<br>
   Thesis: *A Systematic Approach to Lemma Conjecturing in the OTS/CafeOBJ Method*
-- **M.S. in Information Security**, LQDTU, Vietnam — Aug 2025 – 2027 (expected)
+- **M.S. in Information Security**, LQDTU, Vietnam — Aug 2025 – 2027 (expected)<br>
   GPA 8.77/10, ranked 1st in Information Security
-- **B.Eng. in Information Security**, LQDTU, Vietnam — Aug 2019 – Dec 2024
+- **B.Eng. in Information Security**, LQDTU, Vietnam — Aug 2019 – Dec 2024<br>
   GPA 8.55/10, ranked 2nd in the entire cohort and 1st in Information Security
 
 See my [publications](/publications/), [research projects](/portfolio/), and full [CV](/cv/). I also keep a [blog](/blog/) with CTF write-ups and technical notes.
