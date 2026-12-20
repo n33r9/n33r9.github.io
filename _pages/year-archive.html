@@ -44,7 +44,7 @@ redirect_from:
       <h2 class="blog-card__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title | escape }}</a></h2>
       {%- assign ex = post.excerpt | strip_html | strip_newlines | strip -%}
       {%- if ex != "" %}
-      <p class="blog-card__excerpt">{{ ex | truncate: 180 }}</p>
+      <p class="blog-card__excerpt">{{ ex }}</p>
       {%- endif %}
     </div>
   </article>

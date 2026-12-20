@@ -17,7 +17,7 @@
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
         <img src=
-          {% if teaser contains "://" %}
+          {% assign teaser_first = teaser | slice: 0 %}{% if teaser contains "://" or teaser_first == "/" %}
             "{{ teaser }}"
           {% else %}
             "{{ teaser | prepend: "/images/" | prepend: base_path }}"

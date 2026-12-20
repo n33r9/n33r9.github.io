@@ -12,19 +12,19 @@ redirect_from:
 Education
 ======
 
-**Japan Advanced Institute of Science and Technology (JAIST)**, Japan — *Oct 2026 – Sep 2027 (expected)*
+**Japan Advanced Institute of Science and Technology (JAIST)**, Japan *(Oct 2026 – Sep 2027, expected)*
 * M.S. in Information Science (JAIST Collaborative Education Program)
 * Thesis: *A Systematic Approach to Lemma Conjecturing in the OTS/CafeOBJ Method*
 * Supervisor: Prof. Kazuhiro Ogata; second supervisor: Senior Lecturer Canh Minh Do
 
-**Le Quy Don Technical University (LQDTU)**, Hanoi, Vietnam — *Aug 2025 – 2027 (expected)*
+**Le Quy Don Technical University (LQDTU)**, Hanoi, Vietnam *(Aug 2025 – 2027, expected)*
 * M.S. in Information Security; supervisor: Dr. Anh Viet Phan
-* GPA: 8.77/10 after the first year — **ranked 1st in Information Security**
+* GPA: 8.77/10 after the first year, **ranked 1st in Information Security**
 * *Vietnamese 10-point scale; 8.0–8.9 = "Very Good".*
 
-**Le Quy Don Technical University (LQDTU)**, Hanoi, Vietnam — *Aug 2019 – Dec 2024*
+**Le Quy Don Technical University (LQDTU)**, Hanoi, Vietnam *(Aug 2019 – Dec 2024)*
 * B.Eng. in Information Security
-* GPA: 8.55/10 ("Very Good") — **ranked 2nd in the entire cohort and 1st in Information Security**
+* GPA: 8.55/10 ("Very Good"), **ranked 2nd in the entire cohort and 1st in Information Security**
 * Graduation thesis: *Research on Building Tools to Reverse Packed Windows Portable Executable Files Based on Dynamic Symbolic Execution Method* (supervisor: Dr. Anh Viet Phan)
 
 Research Interests
@@ -47,12 +47,12 @@ Publications
 Research Experience
 ======
 
-**Lemma Conjecturing for Protocol Verification** — Ogata Lab, JAIST — *Oct 2026 – Present*<br>
+**Lemma Conjecturing for Protocol Verification**, Ogata Lab, JAIST *(Oct 2026 – Present)*<br>
 *Master's thesis; supervisors: Prof. Kazuhiro Ogata, Senior Lecturer Canh Minh Do*
-* Proposed applying narrowing and variant-based unification, assisted by LLMs, to all assumptions of a failed proof case to conjecture the missing lemmas — the first use of narrowing for lemma discovery.
+* Proposed applying narrowing and variant-based unification, assisted by LLMs, to all assumptions of a failed proof case to conjecture the missing lemmas; this is the first use of narrowing for lemma discovery.
 * Implementing it in Maude and evaluating on the TAS, Qlock and Anderson mutual-exclusion protocols by false cases resolved and human lemmas recovered.
 
-**Unpacking Packed PE Files with Dynamic Symbolic Execution** — JAIST / LQDTU — *2023 – 2024*<br>
+**Unpacking Packed PE Files with Dynamic Symbolic Execution**, JAIST / LQDTU *(2023 – 2024)*<br>
 *Research intern, Ogawa Lab, JAIST (Prof. Mizuhito Ogawa); B.Eng. thesis (Dr. Anh Viet Phan)*
 * Built an end-to-end unpacker combining BE-PUM OEP detection with a re-implementation of API-Xray import-table reconstruction (USENIX Security '21).
 * Produces runnable unpacked executables; recovered IATs and CFGs better than the open-source PyIATRebuild on common packers.
@@ -60,24 +60,24 @@ Research Experience
 Teaching Experience
 ======
 
-**Teaching Assistant**, Department of Information Security, LQDTU — *Dec 2024 – Sep 2026*
+**Teaching Assistant**, Department of Information Security, LQDTU *(Dec 2024 – Sep 2026)*
 * Ran hands-on lab sessions on exploit development and reverse engineering for undergraduate courses.
 * Coached the LQDTU team to **3rd place at M\*CTF-International 2025** (attack-defense, MTUCI, Russia).
 
 Achievements & Awards
 ======
 
-* **JAIST Collaborative Education Program Scholarship** — 1 of 10 Vietnamese students selected — *Oct 2026*
-* **International Cybersecurity Challenge (ICC)** — selected for Team ASEAN — *Nov 2025*
-* **3rd of 218, Capture-the-Flag for Female Youth (ASEAN)**, individual regional CTF — *Jul 2025*
-* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)**, national final — *Oct 2023*
-* **1st place, JunctionX Hanoi hackathon** (VNPT challenge, ML-based web application firewall) — *Dec 2021*
+* **JAIST Collaborative Education Program Scholarship**, 1 of 10 Vietnamese students selected *(Oct 2026)*
+* **International Cybersecurity Challenge (ICC)**, selected for Team ASEAN *(Nov 2025)*
+* **3rd of 218, Capture-the-Flag for Female Youth (ASEAN)**, individual regional CTF *(Jul 2025)*
+* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)**, national final *(Oct 2023)*
+* **1st place, JunctionX Hanoi hackathon** (VNPT challenge, ML-based web application firewall) *(Dec 2021)*
 
 Leadership and Service
 ======
 
-* **Lead Organiser, MTA CTF 2026** — designed 20+ challenges and the infrastructure for a jeopardy CTF with 40 students from universities in northern Vietnam — *Aug 2026*
-* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU — led teams to 1st place (Group B, 2026) at the Vietnam Student Cybersecurity Competition national final and 3rd place at M\*CTF-International 2025 — *Apr 2020 – Present*
+* **Lead Organiser, MTA CTF 2026**: designed 20+ challenges and the infrastructure for a jeopardy CTF with 40 students from universities in northern Vietnam *(Aug 2026)*
+* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU: led teams to 1st place (Group B, 2026) at the Vietnam Student Cybersecurity Competition national final and 3rd place at M\*CTF-International 2025 *(Apr 2020 – Present)*
 
 Skills
 ======
@@ -91,8 +91,8 @@ Skills
 References
 ======
 
-* **Prof. Kazuhiro Ogata** — Master's thesis supervisor, JAIST
-* **Dr. Anh Viet Phan** — Bachelor's and master's research supervisor, LQDTU
-* **Prof. Mizuhito Ogawa** — Research internship supervisor, JAIST (retired)
+* **Prof. Kazuhiro Ogata**, Master's thesis supervisor, JAIST
+* **Dr. Anh Viet Phan**, Bachelor's and master's research supervisor, LQDTU
+* **Prof. Mizuhito Ogawa**, Research internship supervisor, JAIST (retired)
 
 Contact details available upon request.

@@ -203,10 +203,10 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
   font-size: .88rem;
   color: var(--muted);
   overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  max-height: 4.6em;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 
 /* ---------- Footer ---------- */
