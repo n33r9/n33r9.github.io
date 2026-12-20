@@ -14,9 +14,9 @@ I am a Master's student in Information Science at the **Japan Advanced Institute
 Research interests
 ======
 
-- **Formal methods and automated reasoning for security** — lemma conjecturing from failed proofs with the assistance of LLMs and symbolic reasoning modulo equational theories (narrowing, variant-based unification); verification of mutual-exclusion, security, and post-quantum protocols.
-- **Binary analysis** — malware and firmware analysis, vulnerability discovery and exploitation; combining symbolic execution, taint tracking, program slicing, fuzzing, and machine learning to scale reasoning over complex binaries.
-- *Prospective:* **AI security** — the security of AI systems themselves (e.g., adversarial attacks on ML models and LLM-based systems).
+- **Formal verification:** lemma conjecturing, narrowing & unification, LLM-assisted proving, protocol verification
+- **Binary analysis:** malware & firmware analysis, vulnerability discovery, symbolic execution, fuzzing
+- **AI security** *(prospective)*: adversarial attacks on ML models and LLM-based systems
 
 News
 ======

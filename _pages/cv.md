@@ -30,88 +30,63 @@ Education
 Research Interests
 ======
 
-Formal methods and automated reasoning for security: lemma conjecturing from failed proofs with the assistance of LLMs and symbolic reasoning modulo equational theories (narrowing, variant-based unification), verification of mutual-exclusion, security and post-quantum protocols. Binary analysis: malware and firmware analysis, vulnerability discovery and exploitation, combining symbolic execution, taint tracking, program slicing, fuzzing, and machine learning to scale reasoning over complex binaries.
-
-*Prospective interest:* AI security — the security of AI systems themselves (e.g., adversarial attacks on ML models and LLM-based systems).
+* **Formal verification:** lemma conjecturing, narrowing & unification, LLM-assisted proving, protocol verification
+* **Binary analysis:** malware & firmware analysis, vulnerability discovery, symbolic execution, fuzzing
+* **AI security** *(prospective)*: adversarial attacks on ML models and LLM-based systems
 
 Publications
 ======
 
-<ul>{% for post in site.publications reversed %}
-  {% include archive-single-cv.html %}
-{% endfor %}</ul>
-
-**In preparation:** paper on "A Systematic Approach to Lemma Conjecturing in the OTS/CafeOBJ Method", for a formal methods venue, 2027.
+1. **P. T. Khong**, D. V. Bui, and T. S. Pham, "Zero-Shot PE Malware Detection with Proprietary LLMs – A Conditional Feature-Removal and Inference-Efficiency Study," to appear in *Proceedings of the EAI International Conference on Industrial Networks and Intelligent Systems (INISCOM)*, 2027.<br>
+   <small>Benchmarked three proprietary LLMs as zero-shot PE malware detectors; the best reached 99.2–100% F1 on 257 files, matching a Random Forest trained on 500–900 labelled files per class.</small>
+2. **P. T. Khong**, "Fusion Deep Learning Models for Quishing Detection," in *Proceedings of the 21st Young Researchers' Scientific Conference*, Le Quy Don Technical University, vol. 3, pp. 2409–2416, 2026.<br>
+   <small>Fused image, URL, semantic and runtime features to detect malicious QR codes: 86.7% F1 and 0.93 ROC-AUC on 1M QR images.</small>
+3. V. H. Nguyen, L. V. Khuong, D. N. Duong, **P. T. Khong**, V. A. Phan, and N. Shone, "LeqLiv-25: A Ready-to-Use Malware/Benign Dataset for Training Supervised Machine Learning Models," in *Proceedings of the International Conference on Future Data and Security Engineering (FDSE)*, pp. 346–362, 2025.<br>
+   <small>Wrote the exploratory analysis and ran image- vs. n-gram-based detection experiments for a 44K-file PE dataset, with Liverpool John Moores University.</small>
 
 Research Experience
 ======
 
 **Lemma Conjecturing for Protocol Verification** — Ogata Lab, JAIST — *Oct 2026 – Present*<br>
-*Master's thesis & Lab Assistant (paid); supervisors: Prof. Kazuhiro Ogata, Senior Lecturer Canh Minh Do*
-* Identified the gap left by previous research: contradictions that arise only from several proof assumptions together.
-* Proposed a procedure that applies narrowing and variant-based unification to all assumptions of a failed proof case and generalises the contradictions into conjunctive lemmas, with the assistance of LLMs — a first use of narrowing for lemma discovery.
-* Designed the Maude implementation and the evaluation on TAS, Qlock and Anderson mutual-exclusion protocols, measured by false cases resolved and human lemmas recovered.
+*Master's thesis; supervisors: Prof. Kazuhiro Ogata, Senior Lecturer Canh Minh Do*
+* Proposed applying narrowing and variant-based unification, assisted by LLMs, to all assumptions of a failed proof case to conjecture the missing lemmas — the first use of narrowing for lemma discovery.
+* Implementing it in Maude and evaluating on the TAS, Qlock and Anderson mutual-exclusion protocols by false cases resolved and human lemmas recovered.
 
-**LLMs for Zero-Shot Malware Detection** [1] — LQDTU — *2026*<br>
-*Lead author; supervisor: Dr. Truong Son Pham*
-* Built an open-source pipeline turning static-analysis and IDA Pro artefacts of PE files into LLM prompts; benchmarked GPT-5.5, Claude Opus 4.7 and Gemini 3.5 Flash zero-shot on 257 files: Claude and Gemini reached 99.2–100% F1.
-* Feature-removal study with bootstrap CIs and McNemar tests: only GPT-5.5 lost recall; a Random Forest needed 500–900 labelled files per class to match the best LLMs.
-
-**Multimodal Quishing Detection** [2] — LQDTU — *2025 – 2026*<br>
-*Sole author*
-* Extended a Machine Learning course project into a peer-reviewed publication.
-* Designed a fusion deep-learning model that detects malicious QR codes from image features, URL structure, semantics and runtime behaviour; on 1M QR images (CIC-Trap4Phish 2025) it reached 86.7% F1 and 0.93 ROC-AUC.
-
-**Malware Dataset for Machine Learning (LeqLiv-25)** [3] — LQDTU — *2025*<br>
-*Co-author*
-* LeqLiv-25 is a labelled dataset of 27,533 malware and 16,756 benign PE files with grey-scale images, 2-/3-gram features and behaviour reports; joint work with Liverpool John Moores University, UK.
-* My contribution: wrote scripts for exploratory data analysis (CFG extraction, malware behaviour, family and file-type statistics) and ran the image- vs. n-gram-based detection experiments.
-
-**Unpacking Packed PE Files Based on Dynamic Symbolic Execution** — JAIST / LQDTU — *2023 – 2024*<br>
-*Research intern with Prof. Mizuhito Ogawa, Ogawa Lab, JAIST (2023); graduation thesis with Dr. Anh Viet Phan*
-* Built an end-to-end unpacker by integrating two published techniques: OEP detection via BE-PUM control-flow graphs and graph similarity (prior work at Ogawa Lab), and API-Xray import-table reconstruction (USENIX Security '21), which I re-implemented from the paper.
-* Implemented memory dumping at the OEP, resolution of obfuscated API calls, and IAT rebuilding, producing a runnable unpacked executable from a CLI tool.
-* In a preliminary evaluation on several common packers, its IAT and CFG recovery outperformed the open-source PyIATRebuild tool.
+**Unpacking Packed PE Files with Dynamic Symbolic Execution** — JAIST / LQDTU — *2023 – 2024*<br>
+*Research intern, Ogawa Lab, JAIST (Prof. Mizuhito Ogawa); B.Eng. thesis (Dr. Anh Viet Phan)*
+* Built an end-to-end unpacker combining BE-PUM OEP detection with a re-implementation of API-Xray import-table reconstruction (USENIX Security '21).
+* Produces runnable unpacked executables; recovered IATs and CFGs better than the open-source PyIATRebuild on common packers.
 
 Teaching Experience
 ======
 
 **Teaching Assistant**, Department of Information Security, LQDTU — *Dec 2024 – Sep 2026*
-* Assisted in undergraduate cybersecurity courses; ran hands-on lab sessions on exploit development and reverse engineering.
-* Coached the LQDTU team MSEC_ForSociety to **3rd place at M\*CTF-International 2025**, an international attack-defense competition hosted by MTUCI, Russia.
+* Ran hands-on lab sessions on exploit development and reverse engineering for undergraduate courses.
+* Coached the LQDTU team to **3rd place at M\*CTF-International 2025** (attack-defense, MTUCI, Russia).
 
-Achievements
+Achievements & Awards
 ======
 
+* **JAIST Collaborative Education Program Scholarship** — 1 of 10 Vietnamese students selected — *Oct 2026*
 * **International Cybersecurity Challenge (ICC)** — selected for Team ASEAN — *Nov 2025*
-* **3rd of 218, Capture-the-Flag for Female Youth (ASEAN)** — *Jul 2025*<br>
-  Individual regional CTF organised by AJCCBC, Thailand's National Cyber Security Agency, Switzerland and FIRST.
-* **JAIST Collaborative Education Program Scholarship** — *Oct 2026*<br>
-  1 of 10 Vietnamese students selected after interview; covers the entrance fee (JPY 282,000) and one year of tuition (JPY 535,800).
-* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)** — *Oct 2023*<br>
-  Vietnam national final, team MSEC_ADC; 4th in the jeopardy qualifying round.
-* **1st place, JunctionX Hanoi hackathon – VNPT challenge** — *Dec 2021*<br>
-  Built a machine-learning web application firewall.
+* **3rd of 218, Capture-the-Flag for Female Youth (ASEAN)**, individual regional CTF — *Jul 2025*
+* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)**, national final — *Oct 2023*
+* **1st place, JunctionX Hanoi hackathon** (VNPT challenge, ML-based web application firewall) — *Dec 2021*
 
 Leadership and Service
 ======
 
-* **Executive Committee Member, Vietnamese At JAIST** — *Oct 2026 – Present*<br>
-  Organise cultural and sports events for the Vietnamese community at JAIST.
-* **Lead Organiser, MTA CTF 2026** (Students with Information Security) — *Aug 2026*<br>
-  Designed the challenge set and ran the competition infrastructure for a 5-hour jeopardy CTF with 20+ challenges and 40 students from leading universities in northern Vietnam.
-* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU — *Apr 2020 – Present*<br>
-  Led club teams to 1st place in Group B (2026) and 4th place in Group A attack-defence (2025) at the Vietnam Student Cybersecurity Competition (CSCV) national final, and 3rd place at M\*CTF-International 2025.
-* **Executive Board Member, MTA English Club & MTA Volunteer Club** — *2020 – 2024*
+* **Lead Organiser, MTA CTF 2026** — designed 20+ challenges and the infrastructure for a jeopardy CTF with 40 students from universities in northern Vietnam — *Aug 2026*
+* **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU — led teams to 1st place (Group B, 2026) at the Vietnam Student Cybersecurity Competition national final and 3rd place at M\*CTF-International 2025 — *Apr 2020 – Present*
 
 Skills
 ======
 
-* **Formal Methods:** OTS/CafeOBJ proof scores, Maude (narrowing, variant-based unification), IPSG
-* **Binary Analysis:** BE-PUM (DSE), IDA Pro, Ghidra, x64dbg, gdb/pwndbg, pwntools, Binwalk
-* **ML for Security:** deep-learning fusion models, LLM evaluation, dataset construction
+* **Formal Methods:** OTS/CafeOBJ, Maude (narrowing, variant unification), IPSG
+* **Binary Analysis:** IDA Pro, Ghidra, x64dbg, pwndbg, pwntools, BE-PUM, Binwalk
+* **ML for Security:** fusion deep-learning models, LLM evaluation, dataset construction
 * **Programming:** Python, C/C++, Bash
-* **Languages:** Vietnamese (native), English (IELTS 7.0 – Feb 2025)
+* **Languages:** Vietnamese (native), English (IELTS 7.0)
 
 References
 ======
