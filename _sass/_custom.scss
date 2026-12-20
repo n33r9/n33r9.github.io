@@ -3,18 +3,18 @@
    ========================================================================== */
 
 :root {
-  --accent: #a3325a;
-  --accent-soft: #f6e4ea;
+  --accent: #5b8a3c;
+  --accent-soft: #e6f0d8;
   --card-bg: #ffffff;
-  --card-shadow: 0 1px 2px rgba(43, 39, 48, .05), 0 8px 24px -12px rgba(43, 39, 48, .18);
-  --muted: #7a727e;
+  --card-shadow: 0 1px 2px rgba(60, 90, 40, .06), 0 8px 24px -12px rgba(60, 90, 40, .22);
+  --muted: #6f7d66;
 }
 html[data-theme="dark"] {
-  --accent: #e889a9;
-  --accent-soft: #3a2430;
-  --card-bg: #211e24;
+  --accent: #a6d282;
+  --accent-soft: #2a3523;
+  --card-bg: #1c2318;
   --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
-  --muted: #a59da3;
+  --muted: #a3ad9b;
 }
 
 [hidden] { display: none !important; }
@@ -216,15 +216,6 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 
 /* Blog page: green craft daisy background, tone-on-tone greens */
 body:has(.blog-grid) {
-  --accent: #5b8a3c;
-  --accent-soft: #e6f0d8;
-  --muted: #6f7d66;
-  --global-link-color: #5b8a3c;
-  --global-link-color-hover: #44702a;
-  --global-link-color-visited: #4f7a33;
-  --global-bg-color: #f5f8ef;
-  --global-border-color: #dde8cf;
-  --card-shadow: 0 1px 2px rgba(60, 90, 40, .06), 0 8px 24px -12px rgba(60, 90, 40, .22);
   background-color: #f5f8ef;
   background-image:
     linear-gradient(rgba(245, 248, 239, .62), rgba(245, 248, 239, .62)),
@@ -233,16 +224,7 @@ body:has(.blog-grid) {
   background-attachment: fixed, fixed;
 }
 body:has(.blog-grid) .masthead { background: rgba(245, 248, 239, .82); }
-body:has(.blog-grid) .author__avatar img { border-color: #a9c98a; }
 html[data-theme="dark"] body:has(.blog-grid) {
-  --accent: #a6d282;
-  --accent-soft: #2a3523;
-  --muted: #a3ad9b;
-  --global-link-color: #a6d282;
-  --global-link-color-hover: #c2e3a6;
-  --global-link-color-visited: #95c470;
-  --global-bg-color: #151a12;
-  --global-border-color: #2d3828;
   background-color: #151a12;
   background-image:
     linear-gradient(rgba(21, 26, 18, .9), rgba(21, 26, 18, .9)),

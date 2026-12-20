@@ -3,17 +3,17 @@
     ========================================================================== */
 
 /* Color codes used for the theme */
-$primary-color              : #e889a9;
+$primary-color              : #a6d282;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
 $light-gray                 : mix(#fff, $gray, 50%);
 
-$background                 : #18161b;
+$background                 : #151a12;
 $background-light           : mix(#fff, $background, 80%);
 $background-lighter         : mix(#fff, $background, 90%);
 $text                       : #ece7ea;
-$link                       : #e889a9;
+$link                       : #a6d282;
 $link-dark                  : mix(#000, $link, 25%);
 $link-light                 : mix(#fff, $link, 25%);
 
@@ -38,10 +38,10 @@ $sidebar-screen-min-width   : 1024px;
 html[data-theme="dark"] {
     --global-base-color                 : #{$primary-color};
     --global-bg-color                   : #{$background};
-    --global-footer-bg-color            : #141216;
-    --global-border-color               : #2e2a31;
-    --global-dark-border-color          : #3a353d;
-    --global-code-background-color      : #222026;
+    --global-footer-bg-color            : #11150f;
+    --global-border-color               : #2d3828;
+    --global-dark-border-color          : #3a4634;
+    --global-code-background-color      : #1e241a;
     --global-code-text-color            : #e6e1e4;
     --global-fig-caption-color          : #{$light-gray};
     --global-link-color                 : #{$link};
@@ -50,7 +50,7 @@ html[data-theme="dark"] {
     --global-masthead-link-color        : #{$text};
     --global-masthead-link-color-hover  : #{$primary-color};
     --global-text-color                 : #{$text};
-    --global-text-color-light           : #a59da3;
+    --global-text-color-light           : #a3ad9b;
     --global-thead-color                : #{$background-lighter};
 }
 
