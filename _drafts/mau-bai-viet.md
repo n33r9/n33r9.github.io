@@ -1,18 +1,20 @@
 ---
 title: "Tên bài viết của bạn"
 category: pwn
-cover: /assets/img/ten-anh-bia.png
+tags:
+  - ctf
+  - heap
+excerpt: "Một câu tóm tắt hiện trên trang Blog."
 ---
 
 <!--
 BÀI MẪU — file trong thư mục _drafts KHÔNG được đăng lên trang.
-Muốn đăng: copy nội dung này sang file mới trong thư mục _posts,
-đặt tên dạng 2026-12-21-ten-bai-viet.md
+Muốn đăng: tạo file mới trong thư mục _posts, đặt tên dạng 2026-12-21-ten-bai-viet.md,
+rồi copy nội dung này sang và sửa lại.
 
 - category: pwn, re, network, Tips&Tricks, research, Malware Analysis... (hoặc tên mới)
-- cover: ảnh bìa hiện trên danh sách bài (không bắt buộc, xoá dòng đó nếu không cần)
-- summary: "..." đoạn tóm tắt (không bắt buộc, mặc định lấy đầu bài)
-- featured: true  → đưa bài lên ô FEATURED POST ở trang chủ
+- tags: không bắt buộc
+- excerpt: không bắt buộc (mặc định lấy đoạn đầu tiên của bài)
 -->
 
 Đoạn mở đầu. **In đậm**, *in nghiêng*, `code ngắn`, [link](https://github.com/n33r9).
@@ -29,9 +31,9 @@ Muốn đăng: copy nội dung này sang file mới trong thư mục _posts,
 
 > Trích dẫn / ghi chú
 
-Chèn ảnh (upload ảnh vào thư mục assets/img trước):
+Chèn ảnh (upload ảnh vào thư mục images trước):
 
-![mô tả ảnh](/assets/img/ten-anh.png)
+![mô tả ảnh](/images/ten-anh.png)
 
 Code có tô màu:
 
@@ -43,9 +45,7 @@ p.sendline(b"A" * 40 + p64(0xdeadbeef))
 p.interactive()
 ```
 
-```bash
-checksec --file=./vuln
-```
+Công thức toán (MathJax): $$ \forall x.\ P(x) \Rightarrow Q(x) $$
 
 | Cột 1 | Cột 2 |
 |-------|-------|

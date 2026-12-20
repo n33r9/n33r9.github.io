@@ -1,0 +1,16 @@
+# Thứ tự các mục trên thanh menu
+main:
+  - title: "Publications"
+    url: /publications/
+
+  - title: "Research"
+    url: /portfolio/
+
+  - title: "Teaching"
+    url: /teaching/
+
+  - title: "CV"
+    url: /cv/
+
+  - title: "Blog"
+    url: /blog/

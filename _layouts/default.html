@@ -1,28 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title | strip_html }} | {% endif %}{{ site.title }}</title>
-<link rel="stylesheet" href="/assets/style.css">
-</head>
-<body>
-<header class="site">
-  <div class="tagline">{{ site.tagline }}</div>
-  <a class="brand" href="/">{{ site.brand | escape }}</a>
-  <nav>
-    <a href="/"{% if page.nav == "home" %} class="on"{% endif %}>Home</a>
-    <a href="/about.html"{% if page.nav == "about" %} class="on"{% endif %}>About</a>
-    <a href="/blog/"{% if page.nav == "blog" or page.layout == "post" %} class="on"{% endif %}>n33r9's Blog</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-<main>
-{{ content }}
-</main>
-<footer id="contact">
-  <div class="follow">FOLLOW ME: {% for s in site.social %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
-  <div>&copy; InfoSec Intern · n33r9</div>
-</footer>
-</body>
+---
+layout: compress
+---
+
+{% include base_path %}
+
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body>
+
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
+
+    {{ content }}
+
+    <div class="page__footer">
+      <footer>
+        {% include footer/custom.html %}
+        {% include footer.html %}
+      </footer>
+    </div>
+
+    {% include scripts.html %}
+
+  </body>
 </html>

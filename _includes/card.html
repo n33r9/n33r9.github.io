@@ -1,8 +1,0 @@
-{%- assign p = include.post -%}
-{%- if p.summary -%}{%- assign ex = p.summary -%}{%- else -%}{%- assign ex = p.content | strip_html | strip_newlines -%}{%- endif -%}
-<article class="card" data-cat="{{ p.category | escape }}">
-  {% if p.cover %}<a href="{{ p.url }}"><img src="{{ p.cover }}" alt="" loading="lazy"></a>{% endif %}
-  {% include meta.html post=p %}
-  <h3><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>
-  <p>{{ ex | truncate: 220 | escape }}</p>
-</article>

@@ -1,12 +1,28 @@
 # n33r9.github.io
 
-Blog **InfoSec Intern**: https://n33r9.github.io
+Academic homepage of **Thao Phuong Khong** — https://n33r9.github.io
+Built with the [Academic Pages](https://github.com/academicpages/academicpages.github.io) template (MIT License).
 
-## Viết bài mới (ngay trên trình duyệt)
+## Sửa nội dung trang
+
+| Muốn sửa | File / thư mục |
+|----------|----------------|
+| Trang chủ (About me, News) | [`_pages/about.md`](_pages/about.md) |
+| Thông tin bên trái (tên, bio, email, Google Scholar...) | [`_config.yml`](_config.yml), mục `author:` |
+| Ảnh đại diện | thay file [`images/profile.png`](images) (giữ nguyên tên) |
+| CV | [`_pages/cv.md`](_pages/cv.md) |
+| Bài báo | [`_publications/`](_publications) — mỗi bài một file |
+| Dự án nghiên cứu (menu Research) | [`_portfolio/`](_portfolio) |
+| Teaching | [`_teaching/`](_teaching) |
+| Menu | [`_data/navigation.yml`](_data/navigation.yml) |
+
+File PDF (CV, bài báo) để trong thư mục `files/`, link tới `/files/ten-file.pdf`.
+
+## Viết blog (ngay trên trình duyệt)
 
 1. Vào thư mục [`_posts`](_posts) → **Add file → Create new file**.
 2. Đặt tên: `YYYY-MM-DD-ten-bai-viet.md` (ví dụ `2026-12-21-heap-exploit.md`).
-   Phần `ten-bai-viet` sẽ thành link: `https://n33r9.github.io/posts/ten-bai-viet.html`.
+   Link bài sẽ là `https://n33r9.github.io/posts/ten-bai-viet.html`.
 3. Copy mẫu từ [`_drafts/mau-bai-viet.md`](_drafts/mau-bai-viet.md), sửa phần đầu và viết nội dung bằng Markdown:
 
    ```markdown
@@ -17,28 +33,11 @@ Blog **InfoSec Intern**: https://n33r9.github.io
 
    Nội dung...
    ```
-4. Bấm **Commit changes**. Khoảng 1 phút sau bài lên trang; trang chủ và trang Blog tự cập nhật.
+4. Bấm **Commit changes**. Khoảng 2–3 phút sau bài lên trang (theo dõi ở tab **Actions**).
 
-### Ảnh
+Ảnh: vào [`images`](images) → **Add file → Upload files** → Commit; trong bài dùng `![mô tả](/images/ten-anh.png)`.
 
-Vào [`assets/img`](assets/img) → **Add file → Upload files** → kéo ảnh vào → Commit.
-Trong bài dùng: `![mô tả](/assets/img/ten-anh.png)`.
+## Lỗi khi build
 
-### Tuỳ chọn ở phần đầu bài
-
-| Dòng | Ý nghĩa |
-|------|---------|
-| `title:` | Tiêu đề (bắt buộc) |
-| `category:` | Chuyên mục, hiện ở nút lọc trang Blog |
-| `cover:` | Ảnh bìa trên danh sách bài |
-| `summary:` | Đoạn tóm tắt (mặc định lấy đầu bài) |
-| `featured: true` | Đưa lên ô FEATURED POST ở trang chủ |
-
-### Sửa / xoá bài
-
-Mở file trong `_posts` → biểu tượng bút chì để sửa, hoặc menu `...` → **Delete file**.
-
-### Lỗi khi build
-
-Nếu bài không lên trang, xem tab **Actions** của repo: lỗi thường do phần `---` đầu bài sai cú pháp
+Nếu trang không cập nhật, mở tab **Actions** của repo, xem lần chạy bị đỏ. Lỗi hay gặp: phần `---` đầu bài sai cú pháp
 (ví dụ tiêu đề có dấu `:` mà không để trong ngoặc kép).

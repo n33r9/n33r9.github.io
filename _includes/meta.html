@@ -1,3 +1,0 @@
-{%- assign p = include.post -%}
-{%- if p.read -%}{%- assign read = p.read -%}{%- else -%}{%- assign words = p.content | strip_html | number_of_words -%}{%- assign mins = words | divided_by: 200 | at_least: 1 -%}{%- capture read -%}{{ mins }} min read{%- endcapture -%}{%- endif -%}
-<div class="meta">{{ p.date | date: "%b %-d, %Y" }} · {{ read }}{% if p.category %} · {{ p.category | escape }}{% endif %}</div>
