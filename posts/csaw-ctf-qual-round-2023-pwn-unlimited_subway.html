@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[CSAW CTF Qual Round 2023 Writeup][pwn] unlimited_subway | InfoSec Intern</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="tagline">SHARING for LEARNING.</div>
+  <a class="brand" href="../index.html">1nf0S3c, u &amp; m3</a>
+  <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog/index.html" class=on>n33r9's Blog</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<main>
+<article class="post">
+<p class="crumb"><a href="../blog/index.html">&larr; All Posts</a></p>
+<h1>[CSAW CTF Qual Round 2023 Writeup][pwn] unlimited_subway</h1>
+<div class="meta">Sep 23, 2023 · 2 min read · pwn</div>
+<div class="content">
+
+<p>This is the first pwn challenge of the CSAW CTF Qualification Round 2023. We are given a binary for exploitation. Let's get started :&gt;</p>
+<figure><img src="../assets/img/327468_8a1f3a9519e143e58756f40616e82c8c_mv2.png" alt="" loading="lazy"></figure>
+<p>Inspect the given binary: a 32-bit ELF.</p>
+<pre><code>unlimited_subway: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, BuildID[sha1]=a91c8ae32dffbdc3a706e70158ae362900e2b4de, for GNU/Linux 3.2.0, with debug_info, not stripped</code></pre>
+<p>Checksec:</p>
+<pre><code>[*] &#x27;/media/n33r9/Data/Downloads/CSAWctf2023/PWN/unlimited_subway/unlimited_subway&#x27;
+    Arch:     i386-32-little
+    RELRO:    Partial RELRO
+    Stack:    Canary found
+    NX:       NX enabled
+    PIE:      No PIE (0x8048000)</code></pre>
+<p>Run the binary:</p>
+<figure><img src="../assets/img/327468_f020062551364ba798f102a0f7f9a66f_mv2.png" alt="" loading="lazy"></figure>
+<p>For more details, I loaded the binary into Ghidra:</p>
+<figure><img src="../assets/img/327468_7cbe333567034cd2b7e90236ca7f3eac_mv2.png" alt="" loading="lazy"></figure>
+<p>I spotted a buffer overflow on EXIT function which allows users to set their own size and input the data to stack.</p>
+<p>The binary has a canary, so I have to find a way to leak the canary. As you can see in the flow of the program, after entering the data, we have the right to arbitrarily read from the memory:</p>
+<figure><img src="../assets/img/327468_51a791df9f564c88bfdd572495efbc73_mv2.png" alt="" loading="lazy"></figure>
+<p>For each time, we can get one byte, and we have to leak 4 bytes of canary (with the highest byte always 0x00).</p>
+<figure><a href="https://bananamafia.dev/post/binary-canary-bruteforce/"><img src="../assets/img/327468_66be48d5ea3143869f827ef8deaef695_mv2.png" alt="" loading="lazy"></a></figure>
+<p>The canary value is stored in eax register and then moved to the address of ebp-0x4 (it means it is pushed right after ebp on the stack. </p>
+<figure><img src="../assets/img/327468_fbdc32dc6f6747a6aa3707800dd66929_mv2.png" alt="" loading="lazy"></figure>
+<br>
+<figure><img src="../assets/img/327468_0c79952cc07d414cab3f0d105b9bb487_mv2.jpg" alt="" loading="lazy"></figure>
+<br>
+<figure><img src="../assets/img/327468_aa26e78103bc40c083e4366cf1620573_mv2.png" alt="" loading="lazy"></figure>
+<br>
+<p>After that, we can abuse the buffer overflow vulnerability to overwrite the return address of read() function into print_flag() with the value of the canary leaked before.</p>
+<figure><img src="../assets/img/327468_2c79c4db56a442cca85ad42a466ae2ab_mv2.png" alt="" loading="lazy"></figure>
+<p>Data is 0x84 bytes far from ebp. Canary is 0x4 bytes far from ebp. So the offset of the canary versus the data entered by users is 0x80</p>
+<figure><img src="../assets/img/327468_29ecb2c932694affb9beb0240e7d11ed_mv2.png" alt="" loading="lazy"></figure>
+<br>
+<figure><img src="../assets/img/327468_8d52d20d996947c3bd1e560022fd8118_mv2.png" alt="" loading="lazy"></figure>
+<p>The address of function print_flag(): 0x08049304</p>
+<figure><img src="../assets/img/327468_77459b69ac35472c860dd4dd89b97b56_mv2.png" alt="" loading="lazy"></figure>
+<p>The last name users entered is 0x44 bytes far from ebp.</p>
+<pre><code>   0x08049505 &lt;+494&gt;:	lea    eax,[ebp-0x44]
+   0x08049508 &lt;+497&gt;:	push   eax
+   0x08049509 &lt;+498&gt;:	push   0x0
+   0x0804950b &lt;+500&gt;:	call   0x8049050 &lt;read@plt&gt;</code></pre>
+<p>Now it's time to craft our payload: </p>
+<pre><code>payload = b&#x27;a&#x27;*0x40 +p32(canary) + b&#x27;a&#x27;*0x4 + print_flag_addr</code></pre>
+<p>Final result: </p>
+<figure><img src="../assets/img/327468_4e4f4ddab20f49c28601cd5cbc413e61_mv2.png" alt="" loading="lazy"></figure>
+<p>My exploitation:</p>
+<figure><img src="../assets/img/327468_ede77707a62e42bf97d1f12222281ee0_mv2.png" alt="" loading="lazy"></figure>
+<p>Happy hacking!!</p>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+</div>
+<nav class="pn"><a href="kcscminictf2023-pwn-out-of-bound.html">&larr; [KCSC MiniCTF 2023 Writeup][pwn] Out Of Bound</a><a href="csaw-ctf-qual-round-2023-pwn-super-secure-heap.html">[CSAW CTF Qual Round 2023 Writeup][pwn] Super Secure Heap &rarr;</a></nav>
+</article>
+</main>
+<footer id="contact">
+  <div class="follow">FOLLOW ME: <a href="https://github.com/n33r9" target="_blank" rel="noopener">GitHub</a> · <a href="https://twitter.com/_n33r9" target="_blank" rel="noopener">Twitter</a> · <a href="https://web.facebook.com/n33r99" target="_blank" rel="noopener">Facebook</a> · <a href="http://discordapp.com/users/741454968288182324" target="_blank" rel="noopener">Discord</a></div>
+  <div>&copy; InfoSec Intern · n33r9</div>
+</footer>
+</body>
+</html>

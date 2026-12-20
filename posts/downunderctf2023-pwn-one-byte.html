@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[DownUnderCTF 2023 Writeup][pwn] one byte | InfoSec Intern</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="tagline">SHARING for LEARNING.</div>
+  <a class="brand" href="../index.html">1nf0S3c, u &amp; m3</a>
+  <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog/index.html" class=on>n33r9's Blog</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<main>
+<article class="post">
+<p class="crumb"><a href="../blog/index.html">&larr; All Posts</a></p>
+<h1>[DownUnderCTF 2023 Writeup][pwn] one byte</h1>
+<div class="meta">Sep 4, 2023 · 2 min read · pwn</div>
+<div class="content">
+
+<br>
+<figure><img src="../assets/img/327468_795adef74d204e9aa0f447246887c775_mv2.jpg" alt="" loading="lazy"></figure>
+<p>This is one of the challenges for beginner pwn players. </p>
+<p>First of all, we inspect the given binary file. It is a 32-bit ELF. </p>
+<figure><img src="../assets/img/327468_eb0411ffb9e14f21a155cf0fcef7e4b3_mv2.png" alt="" loading="lazy"></figure>
+<p>checksec: </p>
+<figure><img src="../assets/img/327468_103c9e33384a46cb8a5d961dc7144970_mv2.jpg" alt="" loading="lazy"></figure>
+<p>PIE is enabled, so if we want to get the real address of a function used in the program, we need to calculate the base address of the file. </p>
+<figure><img src="../assets/img/327468_713f6c944f2749b1a7158ea69c52a4f0_mv2.png" alt="" loading="lazy"></figure>
+<p>Look at the source code, the game turns easy when the program gives us the address of function <strong>init</strong>. The aim is to execute function <strong>win.</strong> We can utilize the given address to calculate the address of function <strong>win. </strong></p>
+<p>Paying more attention to lines 20 and 21, we see that buf is assigned with 0x10 bytes, but the program reads 0x11 bytes (we have one byte extra). </p>
+<p>Let's take a look at asm code of the program: </p>
+<figure><img src="../assets/img/327468_23cd4380abd141cdbff58d574ee5ce4d_mv2.png" alt="" loading="lazy"></figure>
+<p>Looking at the last snippet, we realize that if we can control the value of <strong>ecx </strong>register, then we can control <strong>esp </strong>value, and finally, we can change the return address of the program. </p>
+<p>With only 1 byte extra, we can totally achieve that. Let's debug the program to take a deeper look. </p>
+<p>First, we get the address of init: 0x565561bd</p>
+<figure><img src="../assets/img/327468_9f55c95df4804258ac0e42dbfbf5b288_mv2.png" alt="" loading="lazy"></figure>
+<p><strong>buf </strong>is 0x18 bytes far from ebp</p>
+<figure><img src="../assets/img/327468_29af9d067c1d41ccbec65882dd4ba743_mv2.png" alt="" loading="lazy"></figure>
+<br>
+<p>After receiving the buffer, it will pop the value which is located in address ebp -8 (0xffffcd00) to ecx.</p>
+<figure><img src="../assets/img/327468_4aca617d96ce4414a1570b3a5624c6ae_mv2.png" alt="" loading="lazy"></figure>
+<p>If we enter 0x11 bytes, we can control the last byte of ecx. </p>
+<figure><img src="../assets/img/327468_6795e28a869d435a9ba58b2c08d94aaf_mv2.png" alt="" loading="lazy"></figure>
+<p>If we send a payload with the first 12 junk bytes, plus the address of function <strong>win </strong>and the last byte is a null byte, we can change the flow of the program to <strong>win (based on the last snippet of asm code of the main function)</strong></p>
+<p>This is the result of exploiting with local binary: </p>
+<figure><img src="../assets/img/327468_3b8d014f7a0e439989bd20646e5daa07_mv2.jpg" alt="" loading="lazy"></figure>
+<p>And  finally, exploit the remote server and got the flag:</p>
+<figure><img src="../assets/img/327468_6c10dc23314a4816ac4af5fdd18c19ad_mv2.jpg" alt="" loading="lazy"></figure>
+<p>solve.py</p>
+<figure><img src="../assets/img/327468_48b2cbe8f42a4493b22bf0347cf2a8e2_mv2.png" alt="" loading="lazy"></figure>
+<p>For more challenges in the contest, please visit this GitHub repo: https://github.com/DownUnderCTF/Challenges_2023_Public/ </p>
+<br>
+
+
+
+</div>
+<nav class="pn"><span></span><a href="hello-world.html">Hello world! &rarr;</a></nav>
+</article>
+</main>
+<footer id="contact">
+  <div class="follow">FOLLOW ME: <a href="https://github.com/n33r9" target="_blank" rel="noopener">GitHub</a> · <a href="https://twitter.com/_n33r9" target="_blank" rel="noopener">Twitter</a> · <a href="https://web.facebook.com/n33r99" target="_blank" rel="noopener">Facebook</a> · <a href="http://discordapp.com/users/741454968288182324" target="_blank" rel="noopener">Discord</a></div>
+  <div>&copy; InfoSec Intern · n33r9</div>
+</footer>
+</body>
+</html>
