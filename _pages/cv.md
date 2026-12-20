@@ -76,7 +76,7 @@ Achievements & Awards
 Leadership and Service
 ======
 
-* **Lead Organiser, MTA CTF 2026**: organised a 5-hour jeopardy CTF with 20+ challenges for 40 students from leading universities in northern Vietnam; invited the challenge authors, authored a pwnable challenge, and handled infrastructure, backups and logistics *(Aug 2026)*
+* **Lead Organiser, MTA CTF 2026**: organised a 5-hour jeopardy CTF with 20+ challenges for 40 students from leading universities in northern Vietnam *(Aug 2026)*
 * **Competition Team Lead, MTA Security Club (MSEC)**, LQDTU: led the team to 3rd place at M\*CTF-International 2025 *(Apr 2020 – Present)*
 
 Skills
