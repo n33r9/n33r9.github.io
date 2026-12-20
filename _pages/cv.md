@@ -70,8 +70,8 @@ Achievements & Awards
 * **JAIST Collaborative Education Program Scholarship**, 1 of 10 Vietnamese students selected *(Oct 2026)*
 * **International Cybersecurity Challenge (ICC)**, selected for Team ASEAN *(Nov 2025)*
 * **3rd of 218, Capture-the-Flag for Female Youth (ASEAN)**, individual regional CTF *(Jul 2025)*
-* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)**, national final *(Oct 2023)*
-* **1st place, JunctionX Hanoi hackathon** (VNPT challenge, ML-based web application firewall) *(Dec 2021)*
+* **Consolation Prize, ASEAN Student Contest on Information Security (ASCIS)**, team national final attack-defense CTF *(Oct 2023)*
+* **1st place, JunctionX Hanoi hackathon** (VNPT challenge, ML-based web application firewall), team competition *(Dec 2021)*
 
 Leadership and Service
 ======
