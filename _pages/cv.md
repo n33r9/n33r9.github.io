@@ -37,7 +37,6 @@ Formal methods and automated reasoning for security: lemma conjecturing from fai
 Publications
 ======
 
-<p>* lead author</p>
 <ul>{% for post in site.publications reversed %}
   {% include archive-single-cv.html %}
 {% endfor %}</ul>
