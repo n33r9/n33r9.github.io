@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a Master's student in Information Science at the **Japan Advanced Institute of Science and Technology (JAIST)**, working in the Ogata Lab under the supervision of **Prof. Kazuhiro Ogata** and **Senior Lecturer Canh Minh Do**, through the JAIST Collaborative Education Program. I am concurrently pursuing an M.S. in Information Security at **Le Quy Don Technical University (LQDTU)**, Hanoi, Vietnam, with **Dr. Anh Viet Phan**, where I also received my B.Eng. in Information Security (ranked 2nd in the cohort, 1st in Information Security).
+I am a Master's student in Information Science at the **Japan Advanced Institute of Science and Technology (JAIST)**, working in the Ogata Lab under the supervision of **Prof. Kazuhiro Ogata** and **Senior Lecturer Canh Minh Do**, through the JAIST Collaborative Education Program. I am concurrently pursuing an M.S. in Information Security at **Le Quy Don Technical University (LQDTU)**, Hanoi, Vietnam, with **Dr. Anh Viet Phan**, where I also received my B.Eng. in Information Security.
 
 **I am looking for PhD positions** in formal methods, program analysis, and security.
 
@@ -15,13 +15,13 @@ Research interests
 ======
 
 - **Formal verification:** lemma conjecturing, narrowing & unification, LLM-assisted proving, protocol verification
-- **Binary analysis:** malware & firmware analysis, vulnerability discovery, symbolic execution, fuzzing
+- **Binary analysis:** malware & firmware analysis, vulnerability discovery, symbolic execution
 - **AI security** *(prospective)*: adversarial attacks on ML models and LLM-based systems
 
 News
 ======
 
-- **Oct 2026:** Started my M.S. at JAIST (Ogata Lab) with the JAIST Collaborative Education Program Scholarship (1 of 10 Vietnamese students selected).
+- **Oct 2026:** Started my M.S. at JAIST (Ogata Lab) with the JAIST Collaborative Education Program Scholarship.
 - **2026:** Paper on zero-shot PE malware detection with proprietary LLMs accepted at **EAI INISCOM 2027**.
 - **Aug 2026:** Lead organiser of MTA CTF 2026.
 - **Nov 2025:** Selected for **Team ASEAN** at the International Cybersecurity Challenge (ICC).

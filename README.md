@@ -1,45 +1,46 @@
 # n33r9.github.io
 
 Academic homepage of **Thao Phuong Khong**: https://n33r9.github.io
+
 Built with the [Academic Pages](https://github.com/academicpages/academicpages.github.io) template (MIT License).
 
-## Sửa nội dung trang
+## Editing the site
 
-| Muốn sửa | File / thư mục |
-|----------|----------------|
-| Trang chủ (About me, News) | [`_pages/about.md`](_pages/about.md) |
-| Thông tin bên trái (tên, bio, email, Google Scholar) | [`_config.yml`](_config.yml), mục `author:` |
-| Ảnh đại diện | thay file [`images/profile.png`](images) (giữ nguyên tên) |
+| To change | Edit |
+|-----------|------|
+| Home page (About me, Research interests, News, Education) | [`_pages/about.md`](_pages/about.md) |
+| Sidebar (name, bio, email, social links) | [`_config.yml`](_config.yml), under `author:` |
+| Profile photo | Replace [`images/profile.png`](images), keeping the same file name |
 | CV | [`_pages/cv.md`](_pages/cv.md) |
-| Bài báo | [`_publications/`](_publications), mỗi bài một file |
-| Dự án nghiên cứu (menu Research) | [`_portfolio/`](_portfolio) |
+| Publications | [`_publications/`](_publications), one file per paper |
+| Research projects (Research menu) | [`_portfolio/`](_portfolio) |
 | Teaching | [`_teaching/`](_teaching) |
 | Menu | [`_data/navigation.yml`](_data/navigation.yml) |
 
-File PDF (CV, bài báo) để trong thư mục `files/`, link tới `/files/ten-file.pdf`.
+Put PDF files (CV, papers) in the `files/` folder and link to them as `/files/file-name.pdf`.
 
-## Viết blog (ngay trên trình duyệt)
+## Writing a blog post in the browser
 
-Hướng dẫn chi tiết: [`HUONG-DAN-VIET-BLOG.md`](HUONG-DAN-VIET-BLOG.md).
+A detailed guide is available in Vietnamese: [`HUONG-DAN-VIET-BLOG.md`](HUONG-DAN-VIET-BLOG.md).
 
-1. Vào thư mục [`_posts`](_posts) → **Add file → Create new file**.
-2. Đặt tên: `YYYY-MM-DD-ten-bai-viet.md` (ví dụ `2026-12-21-heap-exploit.md`).
-   Link bài sẽ là `https://n33r9.github.io/posts/ten-bai-viet.html`.
-3. Copy mẫu từ [`_drafts/blog-post-template.md`](_drafts/blog-post-template.md), sửa phần đầu và viết nội dung bằng Markdown:
+1. Open the [`_posts`](_posts) folder and choose **Add file → Create new file**.
+2. Name the file `YYYY-MM-DD-post-name.md`, for example `2026-12-21-heap-exploit.md`.
+   The post will be published at `https://n33r9.github.io/posts/post-name.html`.
+3. Copy the template from [`_drafts/blog-post-template.md`](_drafts/blog-post-template.md), edit the settings at the top, and write the content in Markdown:
 
    ```markdown
    ---
-   title: "Tên bài viết"
+   title: "Post title"
    category: pwn
    ---
 
-   Nội dung bài viết.
+   Post content.
    ```
-4. Bấm **Commit changes**. Khoảng 2–3 phút sau bài lên trang (theo dõi ở tab **Actions**).
 
-Ảnh: vào [`images`](images) → **Add file → Upload files** → Commit; trong bài dùng `![mô tả](/images/ten-anh.png)`.
+4. Click **Commit changes**. The post goes live in about 2 to 3 minutes. You can follow the build in the **Actions** tab.
 
-## Lỗi khi build
+To add images, open the [`images`](images) folder, choose **Add file → Upload files**, and commit. Then use `![description](/images/file-name.png)` in the post.
 
-Nếu trang không cập nhật, mở tab **Actions** của repo, xem lần chạy bị đỏ. Lỗi hay gặp: phần `---` đầu bài sai cú pháp
-(ví dụ tiêu đề có dấu `:` mà không để trong ngoặc kép).
+## If the build fails
+
+If the site does not update, open the **Actions** tab and look at the failed run. The usual cause is a syntax error in the settings between the `---` lines at the top of a post, such as a title that contains `:` but is not in quotes.

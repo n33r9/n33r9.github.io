@@ -31,7 +31,7 @@ Research Interests
 ======
 
 * **Formal verification:** lemma conjecturing, narrowing & unification, LLM-assisted proving, protocol verification
-* **Binary analysis:** malware & firmware analysis, vulnerability discovery, symbolic execution, fuzzing
+* **Binary analysis:** malware & firmware analysis, vulnerability discovery, symbolic execution
 * **AI security** *(prospective)*: adversarial attacks on ML models and LLM-based systems
 
 Publications
