@@ -9,7 +9,7 @@ redirect_from:
 
 I am a Master's student in Information Science at the **Japan Advanced Institute of Science and Technology (JAIST)**, working in the Ogata Lab under the supervision of **Prof. Kazuhiro Ogata** and **Senior Lecturer Canh Minh Do**, through the JAIST Collaborative Education Program. I am concurrently pursuing an M.S. in Information Security at **Le Quy Don Technical University (LQDTU)**, Hanoi, Vietnam, with **Dr. Anh Viet Phan**, where I also received my B.Eng. in Information Security.
 
-**I am looking for PhD positions** in formal methods, program analysis, and security.
+**I am looking for PhD positions starting in 2028**, in formal verification and binary analysis for security. I am particularly interested in automated proofs for security protocols, vulnerability discovery, and malware reverse engineering.
 
 Research interests
 ======
